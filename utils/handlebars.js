@@ -1,3 +1,4 @@
+import expressHandlebarsSections from "express-handlebars-sections";
 export const handlebarsHelpers = {
   section: expressHandlebarsSections(),
   eq(a, b) {

@@ -1,7 +1,6 @@
 import "dotenv/config";
 import express from "express";
 import { engine } from "express-handlebars";
-import expressHandlebarsSections from "express-handlebars-sections";
 import session from "express-session";
 import methodOverride from "method-override";
 import path from "path";
@@ -146,6 +145,16 @@ app.use("/api/categories", categoryRouter);
 app.use("/", homeRouter);
 app.use("/products", productRouter);
 app.use("/account", accountRouter);
+
+app.use((err, req, res, next) => {
+  console.error(`[Error] ${req.method} ${req.url}:`, err);
+
+  const statusCode = err.status || 500;
+  res.status(statusCode).json({
+    success: false,
+    error: err.message || "Internal Server Error",
+  });
+});
 
 app.listen(PORT, function () {
   console.log(`Server is running on http://localhost:${PORT}`);

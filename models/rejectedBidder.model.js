@@ -1,4 +1,10 @@
-import db from '../utils/db.js';
+import defaultDb from "../utils/db.js";
+
+let db = defaultDb;
+
+export function setDatabase(_db) {
+  db = _db;
+}
 
 /**
  * Check if a bidder is rejected from a product

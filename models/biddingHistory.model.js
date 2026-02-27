@@ -1,4 +1,10 @@
-import db from '../utils/db.js';
+import defaultDb from "../utils/db.js";
+
+let db = defaultDb;
+
+export function setDatabase(_db) {
+  db = _db;
+}
 
 /**
  * Thêm một lượt bid mới vào hệ thống

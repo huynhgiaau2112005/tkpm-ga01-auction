@@ -1,10 +1,16 @@
-import db from '../utils/db.js';
+import defaultDb from "../utils/db.js";
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+let db = defaultDb;
+
+export function setDatabase(_db) {
+  db = _db;
+}
 
 /**
  * ============================================

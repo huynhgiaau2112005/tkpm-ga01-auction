@@ -8,6 +8,7 @@ import * as reviewModel from '../models/review.model.js';
 import * as autoBiddingModel from '../models/autoBidding.model.js';
 import { isAuthenticated } from '../middlewares/auth.mdw.js';
 import { sendMail } from '../utils/mailer.js';
+import AccountController from '../controllers/account.controller.js';
 
 const router = express.Router();
 
@@ -48,11 +49,7 @@ router.get('/signup', function (req, res) {
 
 
 // GET /signin
-router.get('/signin', function (req, res) {
-  const success_message = req.session.success_message;
-  delete req.session.success_message;
-  res.render('vwAccount/auth/signin', { success_message });
-});
+router.get('/signin', AccountController.signin);
 
 // GET /verify-email?email=...
 router.get('/verify-email', (req, res) => {
