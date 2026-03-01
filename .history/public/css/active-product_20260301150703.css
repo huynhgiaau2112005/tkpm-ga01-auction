@@ -1,0 +1,23 @@
+/* Fix button click area */
+.btn-save-update {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.btn-delete-update {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+/* Prevent Quill editor from overlapping button */
+.accordion-body {
+    position: relative;
+}
+
+.accordion-body > div[id^="editor-"] {
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
