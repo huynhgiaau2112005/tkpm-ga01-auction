@@ -39,5 +39,10 @@
     "url": "https://github.com/danzgne/ptudw-online-auction/issues"
   },
   "homepage": "https://github.com/danzgne/ptudw-online-auction#readme",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "^9.39.3",
+    "eslint": "^9.39.3",
+    "globals": "^17.3.0"
+  }
 }

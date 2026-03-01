@@ -5,14 +5,10 @@ import session from "express-session";
 import methodOverride from "method-override";
 import path from "path";
 import { fileURLToPath } from "url";
-import multer from "multer";
-import { v4 as uuidv4 } from "uuid";
 import fs from "fs";
 import passport from "./utils/passport.js";
-
 // Import Scheduled Jobs
 import { startAuctionEndNotifier } from "./scripts/auctionEndNotifier.js";
-
 // Import Routes
 import homeRouter from "./routes/home.route.js";
 import productRouter from "./routes/product.route.js";
@@ -32,7 +28,6 @@ import {
   checkUserInfo,
 } from "./middlewares/auth.mdw.js";
 import * as categoryModel from "./models/category.model.js";
-import * as userModel from "./models/user.model.js";
 import { handlebarsHelpers } from "./utils/handlebars.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -147,12 +142,19 @@ app.use("/products", productRouter);
 app.use("/account", accountRouter);
 
 app.use((err, req, res, next) => {
-  console.error(`[Error] ${req.method} ${req.url}:`, err);
+  console.log(`[Error] ${req.method} ${req.url}:`, err);
+  console.log("========== ERROR ==========");
+  console.log(`Time: ${new Date().toISOString()}`);
+  console.log(`Route: ${req.method} ${req.originalUrl}`);
+  console.log(`Status: ${err.status || 500}`);
+  console.log("Message:", err.message);
+  console.log("Stack:\n", err.stack); // 👈 vị trí lỗi nằm ở đây
+  console.log("===========================");
 
   const statusCode = err.status || 500;
   res.status(statusCode).json({
     success: false,
-    error: err.message || "Internal Server Error",
+    error: err || "Internal Server Error",
   });
 });
 

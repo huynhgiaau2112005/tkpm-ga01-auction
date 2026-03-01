@@ -1,3 +1,5 @@
+import { findById } from "../models/user.model.js";
+
 export function isAuthenticated(req, res, next) {
   if (req.session.isAuthenticated) {
     next();
@@ -27,7 +29,7 @@ export async function checkUserInfo(req, res, next) {
 
   // Nếu user đã đăng nhập, kiểm tra xem thông tin có thay đổi không
   if (req.session.isAuthenticated && req.session.authUser) {
-    const currentUser = await userModel.findById(req.session.authUser.id);
+    const currentUser = await findById(req.session.authUser.id);
 
     // Nếu không tìm thấy user (bị xóa) hoặc thông tin đã thay đổi, cập nhật session
     if (!currentUser) {

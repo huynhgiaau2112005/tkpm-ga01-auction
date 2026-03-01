@@ -1,9 +1,8 @@
 import express from 'express';
+import AdminAccountController from '../../controllers/admin/account.controller.js';
+
 const router = express.Router();
 
-// Define your admin category routes here
-router.get('/profile', (req, res) => {
-    res.render('vwAdmin/account/profile');
-});
+router.get('/profile', AdminAccountController.profile);
 
 export default router;
