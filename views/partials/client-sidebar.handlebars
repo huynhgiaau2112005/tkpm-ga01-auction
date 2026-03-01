@@ -1,19 +1,5 @@
 <div class="card shadow-sm border-0">
-  <div class="card-body text-center pt-4 pb-3">
-    <div class="position-relative d-inline-block">
-      <img src="https://ui-avatars.com/api/?name={{authUser.fullname}}&background=random&size=128" 
-           class="rounded-circle mb-3 shadow-sm" 
-           width="100" height="100" 
-           style="object-fit: cover;">
-      
-      <span class="position-absolute bottom-0 start-100 translate-middle badge rounded-pill {{#if (eq authUser.role 'seller')}}bg-success{{else}}bg-secondary{{/if}} border border-white text-capitalize">
-        {{authUser.role}}
-      </span>
-    </div>
-
-    <h5 class="card-title fw-bold mb-1">{{authUser.fullname}}</h5>
-    <div class="text-muted small text-break px-3">{{authUser.email}}</div>
-  </div>
+  {{> user-sidebar roleName=authUser.role badgeClass="bg-secondary" isAdmin=false}}
   
   <div class="list-group list-group-flush profile-nav small">
     
@@ -67,12 +53,7 @@
        </a>
     {{/if}}
     
-    <form id="formLogout" action="/account/logout" method="POST"></form>
-    <a class="list-group-item list-group-item-action py-3 d-flex align-items-center gap-2 text-danger fw-bold" 
-       href="javascript: $('#formLogout').submit()">
-      <i class="bi bi-box-arrow-right fs-5"></i> 
-      <span>Sign Out</span>
-    </a>
+    {{> logout-sidebar}}
 
   </div>
 </div>
